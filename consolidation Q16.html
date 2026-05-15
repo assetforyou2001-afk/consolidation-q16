@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>이게 뭔 얘기냐면 · The Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FAF6EE;
+    --paper-2: #F3ECDE;
+    --paper-3: #EAE0CC;
+    --ink: #1C1916;
+    --ink-soft: #3A332D;
+    --ink-light: #6B6259;
+    --brick: #C44128;
+    --brick-deep: #962F1B;
+    --brick-soft: #E6A293;
+    --rose: #F5E0DA;
+    --olive: #5C6B3A;
+    --moss: #8A9963;
+    --mint: #DDE8D3;
+    --sky: #4A6B82;
+    --sky-soft: #BFD3DF;
+    --gold: #C9A24A;
+    --highlight: #FFE066;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(28,25,22,0.045) 1px, transparent 0);
+    background-size: 11px 11px;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ====== HEADER ====== */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .header .kicker {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--brick);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(46px, 8vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--brick);
+    font-weight: 500;
+  }
+  .header .sub {
+    margin-top: 16px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-light);
+  }
+  .header::after {
+    content: "✱";
+    display: block;
+    margin: 32px auto 0;
+    color: var(--brick);
+    font-size: 18px;
+    opacity: 0.5;
+  }
+
+  /* ====== SECTION ====== */
+  .sec {
+    margin-bottom: 64px;
+  }
+  .sec-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--brick);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-num::before {
+    content: "";
+    width: 28px;
+    height: 1.5px;
+    background: var(--brick);
+  }
+  .sec h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(28px, 4.5vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 22px;
+    color: var(--ink);
+  }
+  .sec h2 em { font-style: italic; color: var(--brick); font-weight: 500; }
+
+  .body-text {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .body-text strong { color: var(--ink); font-weight: 700; }
+  .body-text em { color: var(--brick); font-style: italic; font-weight: 500; }
+
+  /* ====== CHARACTERS ====== */
+  .characters {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    margin: 28px 0;
+  }
+  .person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    max-width: 140px;
+  }
+  .person .avatar {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: var(--paper-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--ink);
+    font-size: 36px;
+    position: relative;
+  }
+  .person.parent .avatar { background: var(--rose); border-color: var(--brick); }
+  .person.sub .avatar { background: var(--sky-soft); border-color: var(--sky); }
+  .person.outsider .avatar { background: var(--paper-3); border-color: var(--ink-light); border-style: dashed; }
+  .person .role {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .person .name {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .person .desc {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.35;
+  }
+  .person.parent .name { color: var(--brick); }
+  .person.sub .name { color: var(--sky); }
+
+  .family-line {
+    text-align: center;
+    margin: 20px 0 10px;
+  }
+  .family-line .bracket {
+    display: inline-block;
+    border: 1.5px solid var(--ink);
+    border-bottom: none;
+    padding: 0 80px 0;
+    height: 18px;
+    border-radius: 12px 12px 0 0;
+  }
+  .family-line .label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+  .family-line .label strong { color: var(--brick); font-weight: 600; }
+
+  /* ====== STORY PANELS ====== */
+  .panel {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 18px 0;
+    position: relative;
+  }
+  .panel-num {
+    position: absolute;
+    top: -12px;
+    left: 22px;
+    background: var(--brick);
+    color: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .panel-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 19px;
+    margin: 4px 0 10px;
+    color: var(--ink);
+  }
+  .panel-body {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .panel-body strong { color: var(--ink); }
+  .panel-body em { color: var(--brick); font-style: italic; }
+
+  /* money flow visual */
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0 6px;
+    flex-wrap: wrap;
+  }
+  .flow .actor {
+    background: var(--paper-2);
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    min-width: 70px;
+  }
+  .flow .actor.parent { background: var(--rose); border-color: var(--brick); color: var(--brick); }
+  .flow .actor.sub { background: var(--sky-soft); border-color: var(--sky); color: var(--sky); }
+  .flow .actor.outsider { background: var(--paper-3); border-style: dashed; }
+  .flow .arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Fraunces', serif;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-style: italic;
+    gap: 2px;
+  }
+  .flow .arrow .line {
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .flow .arrow .amt {
+    font-weight: 700;
+    color: var(--brick);
+    font-style: normal;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+  }
+
+  /* ====== AHA BOX ====== */
+  .aha {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 20px;
+    padding: 28px 28px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .aha::before {
+    content: "✨";
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 24px;
+  }
+  .aha .aha-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--brick-soft);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .aha .aha-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    letter-spacing: -0.015em;
+  }
+  .aha .aha-title em { color: var(--highlight); font-style: italic; }
+  .aha .aha-body {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: rgba(250,246,238,0.85);
+  }
+  .aha .aha-body strong { color: var(--paper); }
+
+  /* ====== EQUATION ====== */
+  .eq-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .eq-row {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .eq-row .label-tag {
+    font-style: italic;
+    color: var(--brick);
+    font-size: 14px;
+    display: block;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: -2px;
+    text-transform: uppercase;
+  }
+  .eq-row.result {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--ink-light);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--brick);
+  }
+  .eq-row .small { font-size: 14px; color: var(--ink-light); font-style: italic; font-weight: 400; }
+
+  /* ====== SPLIT VISUAL ====== */
+  .split-bar {
+    display: flex;
+    height: 56px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 18px 0 10px;
+    border: 1.5px solid var(--ink);
+  }
+  .split-bar .part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0 8px;
+    text-align: center;
+  }
+  .split-bar .part .pct { font-size: 18px; font-style: italic; }
+  .split-bar .part .who { font-size: 11px; opacity: 0.85; margin-top: 3px; letter-spacing: 0.04em; text-transform: uppercase; font-style: normal; font-weight: 500; }
+  .split-bar .re-side {
+    flex: 3;
+    background: var(--brick);
+  }
+  .split-bar .nci-side {
+    flex: 1;
+    background: var(--sky);
+  }
+  .split-caption {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--ink-light);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+  }
+  .split-caption strong { color: var(--brick); font-weight: 600; font-style: normal; }
+
+  /* ====== FINAL ====== */
+  .final {
+    margin-top: 56px;
+    background: var(--brick);
+    background-image:
+      radial-gradient(circle at 25% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(0,0,0,0.15) 0%, transparent 50%);
+    color: var(--paper);
+    border-radius: 24px;
+    padding: 36px 32px;
+    text-align: center;
+  }
+  .final .label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: rgba(250,246,238,0.7);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .final h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(36px, 6vw, 50px);
+    margin: 0 0 24px;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  .final h2 .answer {
+    font-style: italic;
+    color: var(--highlight);
+    font-size: 1.4em;
+  }
+  .final .nums {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .final .num-block {
+    text-align: center;
+  }
+  .final .num-block .k {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(250,246,238,0.7);
+    margin-bottom: 4px;
+  }
+  .final .num-block .v {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 36px;
+    color: var(--paper);
+    letter-spacing: -0.015em;
+  }
+
+  .end {
+    text-align: center;
+    margin-top: 48px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-light);
+  }
+  .end .dot { color: var(--brick); }
+
+  /* Marginalia */
+  .margin-note {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--brick);
+    border-left: 2px solid var(--brick);
+    padding: 4px 0 4px 14px;
+    margin: 18px 0;
+    background: var(--rose);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+  }
+  .margin-note strong { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HEADER ============ -->
+  <div class="header">
+    <div class="kicker">처음부터 다시 · 한국말로</div>
+    <h1>이게 뭔 <em>얘기냐면.</em></h1>
+    <div class="sub">용어 다 빼고, 그냥 사람 이야기로.</div>
+  </div>
+
+  <!-- ============ SEC 1 · 등장인물 ============ -->
+  <div class="sec">
+    <div class="sec-num">등장인물</div>
+    <h2>먼저 <em>누가 누군지</em>.</h2>
+    <div class="body-text">
+      회사 3개가 나옴. 근데 사실 <strong>2개만 알면 됨</strong>. 나머지 하나는 그냥 지나가던 사람.
+    </div>
+
+    <div class="characters">
+      <div class="person parent">
+        <div class="avatar">👨‍💼</div>
+        <div class="role">Parent · 엄마</div>
+        <div class="name">Palmer</div>
+        <div class="desc">옛날에 빚 진 사람. 본드 발행함.</div>
+      </div>
+      <div class="person sub">
+        <div class="avatar">🧒</div>
+        <div class="role">Sub · 자식</div>
+        <div class="name">Seal</div>
+        <div class="desc">Palmer가 75% 소유.</div>
+      </div>
+      <div class="person outsider">
+        <div class="avatar">👻</div>
+        <div class="role">외부인</div>
+        <div class="name">Wagner</div>
+        <div class="desc">그냥 지나가는 사람. 무시 ㄱㄱ.</div>
+      </div>
+    </div>
+
+    <div class="family-line">
+      <div class="bracket"></div>
+      <div class="label"><strong>Palmer가 Seal의 75%</strong> 소유 → 한 가족</div>
+    </div>
+
+    <div class="margin-note">
+      💡 <strong>핵심:</strong> Palmer + Seal = 같은 가족. 연결재무제표(consolidated)에선 둘이 <strong>한 몸뚱이</strong>로 봄.
+    </div>
+  </div>
+
+  <!-- ============ SEC 2 · 무슨 일이? ============ -->
+  <div class="sec">
+    <div class="sec-num">사건</div>
+    <h2>무슨 일이 <em>일어났냐면</em>.</h2>
+    <div class="body-text">
+      옛날에 Palmer(엄마)가 돈이 필요해서 빚 증서(=본드)를 발행했음. 그 증서가 시장을 떠돌다가 Wagner(외부인) 손에 들어갔음. 그러다 어느 날 Seal(자식)이 Wagner한테서 그 증서를 <em>사버림</em>.
+    </div>
+
+    <div class="panel">
+      <div class="panel-num">옛날에</div>
+      <div class="panel-title">Palmer가 빚 증서 발행</div>
+      <div class="panel-body">
+        Palmer가 "내가 나중에 돈 갚을게" 하면서 본드 찍음. 시장에 풀림.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-num">중간에</div>
+      <div class="panel-title">Wagner가 그 본드를 들고 있었음</div>
+      <div class="panel-body">
+        Wagner가 누군지는 안 중요. 그냥 본드를 <strong>들고 있던 사람</strong>.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-num">오늘</div>
+      <div class="panel-title">Seal이 Wagner한테서 본드 매입</div>
+      <div class="panel-body">
+        Seal이 $975,000 주고 그 본드를 가져옴.
+      </div>
+      <div class="flow">
+        <div class="actor sub">Seal</div>
+        <div class="arrow">
+          <span class="line">→</span>
+          <span class="amt">$975K</span>
+          <span>현금</span>
+        </div>
+        <div class="actor outsider">Wagner</div>
+        <div class="arrow">
+          <span class="line">→</span>
+          <span>본드</span>
+        </div>
+        <div class="actor sub">Seal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SEC 3 · 그래서 뭐가 이상? ============ -->
+  <div class="sec">
+    <div class="sec-num">포인트</div>
+    <h2>그래서 뭐가 <em>이상하냐</em>.</h2>
+    <div class="body-text">
+      지금 Palmer(엄마)는 <strong>$1,075,000짜리 빚</strong>이 있다고 장부에 적어놨음. 근데 그 빚 증서를 <strong>자식이 들고 있음</strong>. 가족 입장에서 보면...
+    </div>
+
+    <div class="aha">
+      <div class="aha-label">A-ha 모먼트</div>
+      <div class="aha-title">엄마가 <em>자식한테</em> 빚 진 거나 다름없음.</div>
+      <div class="aha-body">
+        같은 가족 안에서의 빚은 <strong>실제로는 빚이 아님</strong>. 내 왼손이 내 오른손한테 천원 빌린 거랑 똑같음. → 연결재무제표에선 이걸 <strong>"빚이 사라진 셈"</strong>으로 처리함. 회계용어로 <em>constructive retirement</em>(가상의 빚 청산).
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SEC 4 · 왜 이득? ============ -->
+  <div class="sec">
+    <div class="sec-num">이득 발생</div>
+    <h2>근데 <em>꽁돈</em>이 생겼음.</h2>
+    <div class="body-text">
+      엄마는 "내가 $1,075K 갚아야 돼"라고 적어놨는데, 자식이 그걸 $975K에 <strong>싸게</strong> 사옴. 차액 $100K가 가족 입장에선 <em>공짜로 빚 갚은 셈</em>이 됨.
+    </div>
+
+    <div class="eq-card">
+      <div class="eq-row">
+        <span class="label-tag">엄마가 빚이라고 적어둔 돈</span>
+        $1,075,000
+      </div>
+      <div class="eq-row" style="margin-top: 8px;">
+        <span class="small">빼기</span>
+      </div>
+      <div class="eq-row">
+        <span class="label-tag">자식이 실제로 낸 돈</span>
+        $975,000
+      </div>
+      <div class="eq-row result">
+        = $100,000 <span class="small">꽁돈 (gain)</span>
+      </div>
+    </div>
+
+    <div class="margin-note">
+      💰 이걸 시험에선 <strong>"gain on constructive retirement"</strong>라고 부름. 한국말론 그냥 <strong>"빚 깎은 만큼 이득 봤다"</strong>.
+    </div>
+  </div>
+
+  <!-- ============ SEC 5 · 누구한테? ============ -->
+  <div class="sec">
+    <div class="sec-num">분배</div>
+    <h2>이 꽁돈, <em>누구 거?</em></h2>
+    <div class="body-text">
+      거래한 사람은 <strong>Seal(자식)</strong>임. 그래서 이 이득은 <strong>Seal 주인들</strong>이 나눠 가짐. Seal의 주인은:
+    </div>
+
+    <div class="characters" style="gap: 20px; margin: 20px 0 14px;">
+      <div class="person parent">
+        <div class="avatar" style="font-size:28px;">👨‍💼</div>
+        <div class="name" style="font-size:15px;">Palmer 75%</div>
+        <div class="desc">엄마 지분</div>
+      </div>
+      <div style="display:flex;align-items:center;font-family:'Fraunces',serif;font-style:italic;color:var(--ink-light);font-size:18px;">+</div>
+      <div class="person">
+        <div class="avatar" style="font-size:28px;background:var(--paper-3);">🌐</div>
+        <div class="name" style="font-size:15px;color:var(--sky);">외부 주주 25%</div>
+        <div class="desc">NCI</div>
+      </div>
+    </div>
+
+    <div class="split-bar">
+      <div class="part re-side">
+        <div class="pct">75%</div>
+        <div class="who">→ Palmer (RE)</div>
+      </div>
+      <div class="part nci-side">
+        <div class="pct">25%</div>
+        <div class="who">→ NCI</div>
+      </div>
+    </div>
+    <div class="split-caption">$100K를 <strong>75:25로 쪼개기</strong></div>
+
+    <div class="eq-card" style="margin-top: 24px;">
+      <div class="eq-row" style="font-size: 19px;">
+        <span class="label-tag">Palmer 몫 (Retained Earnings)</span>
+        $100K × 75% = <strong style="color:var(--brick);">$75,000</strong>
+      </div>
+      <div class="eq-row" style="margin-top: 14px; font-size: 19px;">
+        <span class="label-tag">외부주주 몫 (NCI)</span>
+        $100K × 25% = <strong style="color:var(--sky);">$25,000</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FINAL ============ -->
+  <div class="final">
+    <div class="label">결론 한 줄</div>
+    <h2>답은 <span class="answer">b</span></h2>
+    <div class="nums">
+      <div class="num-block">
+        <div class="k">Retained Earnings</div>
+        <div class="v">+$75,000</div>
+      </div>
+      <div class="num-block">
+        <div class="k">NCI</div>
+        <div class="v">+$25,000</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="end">
+    이제 진짜 보임<span class="dot">.</span>
+  </div>
+
+</div>
+</body>
+</html>
